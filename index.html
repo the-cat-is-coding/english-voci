@@ -3,10 +3,10 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>English Vocabulary Trainer</title>
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <link rel="apple-touch-icon" href="favicon.png" />
+    <link rel="icon" type="image/jpeg" href="favicon.jpeg" />
+    <link rel="apple-touch-icon" href="favicon.jpeg" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <style>
@@ -20,11 +20,12 @@
             --success: #16a34a;
             --danger: #dc2626;
             --border: #e2e8f0;
-            --shadow: 0 12px 30px rgba(24, 32, 50, 0.08);
+            --shadow: 0 10px 26px rgba(24, 32, 50, 0.08);
         }
 
         * {
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -32,64 +33,66 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background: var(--bg);
             color: var(--text);
-            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 2rem 1rem;
+            padding:
+                max(0.85rem, env(safe-area-inset-top)) max(0.85rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(0.85rem, env(safe-area-inset-left));
         }
 
         .app {
             width: 100%;
-            max-width: 640px;
+            max-width: 600px;
+            flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
+            gap: 0.85rem;
         }
 
         .top-bar {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 1.25rem;
+            padding: 0.9rem;
             box-shadow: var(--shadow);
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
+            flex-direction: column;
+            gap: 0.75rem;
         }
 
         .selectors {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            flex: 1 1 360px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.65rem;
         }
 
         .field {
             display: flex;
             flex-direction: column;
-            gap: 0.35rem;
-            flex: 1 1 160px;
+            gap: 0.3rem;
         }
 
         label {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
             color: var(--muted);
         }
 
         select {
-            padding: 0.6rem 0.75rem;
+            width: 100%;
+            min-height: 44px;
+            padding: 0.55rem 0.75rem;
             border-radius: 10px;
             border: 1px solid var(--border);
             background: var(--surface);
             color: var(--text);
-            font-size: 0.95rem;
+            font-size: 1rem;
+            /* Prevents iOS input zoom */
             cursor: pointer;
+            touch-action: manipulation;
         }
 
         select:disabled {
@@ -97,36 +100,43 @@
             cursor: not-allowed;
         }
 
-        .score-box {
-            text-align: right;
-            min-width: 120px;
+        .score-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding-top: 0.55rem;
+            border-top: 1px solid var(--border);
         }
 
         .score-value {
-            font-size: 1.65rem;
+            font-size: 1.35rem;
             font-weight: 800;
             color: var(--accent);
             line-height: 1.1;
         }
 
         .score-sub {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             color: var(--muted);
+            font-weight: 500;
         }
 
         /* Card Flip Mechanics */
         .scene {
             perspective: 1100px;
-            min-height: 290px;
+            flex: 1;
+            min-height: 270px;
+            display: flex;
         }
 
         .card {
             width: 100%;
-            min-height: 290px;
+            min-height: 270px;
             position: relative;
             transform-style: preserve-3d;
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
             cursor: pointer;
+            touch-action: manipulation;
         }
 
         .card.is-flipped {
@@ -146,12 +156,13 @@
             border: 1px solid var(--border);
             border-radius: 20px;
             box-shadow: var(--shadow);
-            padding: 2rem;
+            padding: 1.15rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
             text-align: center;
+            gap: 0.75rem;
         }
 
         .face-back {
@@ -163,14 +174,23 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.8rem;
+            gap: 0.5rem;
+            font-size: 0.78rem;
             color: var(--muted);
         }
 
+        #frontLessonLabel {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: left;
+        }
+
         .badge {
-            padding: 0.25rem 0.6rem;
+            flex-shrink: 0;
+            padding: 0.25rem 0.65rem;
             border-radius: 999px;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.75rem;
             background: #eef2ff;
             color: var(--accent);
@@ -182,34 +202,36 @@
         }
 
         .word-main {
-            font-size: 1.85rem;
+            font-size: clamp(1.35rem, 6vw, 1.95rem);
             font-weight: 700;
-            line-height: 1.3;
-            max-width: 95%;
+            line-height: 1.28;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            padding: 0 0.25rem;
         }
 
         .hint {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--muted);
         }
 
         .actions {
-            display: flex;
-            gap: 1rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
             width: 100%;
-            max-width: 420px;
-            margin-top: 1rem;
         }
 
         button.choice {
-            flex: 1;
-            padding: 0.85rem 1.2rem;
+            min-height: 52px;
+            padding: 0.8rem 0.75rem;
             border: none;
-            border-radius: 12px;
+            border-radius: 14px;
             font-size: 1rem;
             font-weight: 700;
             color: #fff;
             cursor: pointer;
+            touch-action: manipulation;
             transition: transform 0.1s ease, opacity 0.15s ease;
         }
 
@@ -218,7 +240,7 @@
         }
 
         button.choice:disabled {
-            opacity: 0.5;
+            opacity: 0.45;
             cursor: not-allowed;
         }
 
@@ -231,10 +253,37 @@
         }
 
         .status {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--muted);
             text-align: center;
-            min-height: 1.2rem;
+            min-height: 1.15rem;
+        }
+
+        @media (min-width: 520px) {
+            body {
+                padding: 1.75rem 1rem;
+            }
+
+            .app {
+                gap: 1.15rem;
+            }
+
+            .top-bar {
+                padding: 1.15rem;
+            }
+
+            .selectors {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .scene,
+            .card {
+                min-height: 290px;
+            }
+
+            .face {
+                padding: 1.75rem;
+            }
         }
     </style>
 </head>
@@ -256,7 +305,7 @@
                     </select>
                 </div>
             </div>
-            <div class="score-box">
+            <div class="score-row">
                 <div class="score-value" id="masteryScore">—%</div>
                 <div class="score-sub" id="masteryDetail">0 / 0 mastered</div>
             </div>
@@ -291,9 +340,8 @@
     </div>
 
     <script>
-        // Replace with your Supabase Project URL and Publishable/Anon Key
         const SUPABASE_URL = "https://wbkpvtjkpsfzbzyiqggf.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_dml9ZbgcBwJsTIqj8NiBdQ_rX47QXza";
+        const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
         const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -347,7 +395,6 @@
                 pool = unmastered.length > 0 ? unmastered : mastered;
             }
 
-            // Avoid picking the exact same card twice in a row when alternatives exist
             const candidates =
                 pool.length > 1 && currentCard
                     ? pool.filter((c) => c.word_id !== currentCard.word_id)
@@ -495,7 +542,6 @@
             const newStreak = knewIt ? currentCard.streak + 1 : 0;
             const newMastered = newStreak >= 3;
 
-            // Optimistic local state update
             currentCard.streak = newStreak;
             currentCard.is_mastered = newMastered;
             updateMasteryScore();
@@ -508,7 +554,6 @@
                 });
             }
 
-            // Upsert progress directly into english_voci_word_progress
             const { error } = await db
                 .from("english_voci_word_progress")
                 .upsert(
