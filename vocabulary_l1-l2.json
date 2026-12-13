@@ -1,0 +1,833 @@
+{
+    "source": "vocabulary L1-L2.pdf",
+    "units": [
+        {
+            "unit": "Unit 1: Welcome to my world",
+            "lessons": [
+                {
+                    "lesson": "Lesson 1A",
+                    "items": [
+                        {
+                            "en": "afraid (of sb/ sth) (adj)",
+                            "de": "Angst (vor jemandem/ etwas) haben (v)"
+                        },
+                        {
+                            "en": "anxious (about sb/sth) (adj)",
+                            "de": "besorgt (über jemanden/ etwas) sein (v)"
+                        },
+                        {
+                            "en": "ashamed (of sb/ sth) (adj)",
+                            "de": "sich für jemanden/ etwas schämen (v)"
+                        },
+                        {
+                            "en": "birthday card (n)",
+                            "de": "Geburtstagskarte"
+                        },
+                        {
+                            "en": "bus ticket (n)",
+                            "de": "Busfahrkarte"
+                        },
+                        {
+                            "en": "car keys (n)",
+                            "de": "Autoschlüssel"
+                        },
+                        {
+                            "en": "computer program (n)",
+                            "de": "Computerprogramm"
+                        },
+                        {
+                            "en": "concert ticket (n)",
+                            "de": "Konzertticket"
+                        },
+                        {
+                            "en": "credit card (n)",
+                            "de": "Kreditkarte"
+                        },
+                        {
+                            "en": "excited (about sth) (adj)",
+                            "de": "sich (auf etwas) freuen (v)"
+                        },
+                        {
+                            "en": "fed up (with sb / sth) (adj)",
+                            "de": "(etwas) satt haben (v)"
+                        },
+                        {
+                            "en": "(watch a) film (n)",
+                            "de": "(einen) Film (ansehen)"
+                        },
+                        {
+                            "en": "interested (in sb/sth) (adj)",
+                            "de": "(an jemandem/etwas) interessiert sein (v)"
+                        },
+                        {
+                            "en": "keen (on sb/sth) (adj)",
+                            "de": "sich sehr (für jemanden/etwas) interessieren (v)"
+                        },
+                        {
+                            "en": "key ring (n)",
+                            "de": "Schlüsselanhänger"
+                        },
+                        {
+                            "en": "make a difference (to sth) (v)",
+                            "de": "(für jemanden) einen Unterschied ausmachen"
+                        },
+                        {
+                            "en": "parking ticket (n)",
+                            "de": "Strafzettel"
+                        },
+                        {
+                            "en": "proud (of sb / sth) (adj)",
+                            "de": "stolz (auf jemanden/ etwas)"
+                        },
+                        {
+                            "en": "shopping bag (n)",
+                            "de": "Einkaufstasche"
+                        },
+                        {
+                            "en": "shopping centre (n)",
+                            "de": "Einkaufszentrum"
+                        },
+                        {
+                            "en": "shopping list (n)",
+                            "de": "Einkaufsliste"
+                        }
+                    ]
+                },
+                {
+                    "lesson": "Lesson 1C",
+                    "items": [
+                        {
+                            "en": "(do a) crossword (n)",
+                            "de": "(ein) Kreuzworträtsel lösen"
+                        },
+                        {
+                            "en": "do your best (v)",
+                            "de": "sein Bestes geben"
+                        },
+                        {
+                            "en": "do your hair (v)",
+                            "de": "sich frisieren"
+                        },
+                        {
+                            "en": "(do sb a) favour (n)",
+                            "de": "(jemandem einen) Gefallen (tun)"
+                        },
+                        {
+                            "en": "(do) good (n)",
+                            "de": "Gutes (tun)"
+                        },
+                        {
+                            "en": "hang out (with friends) (v)",
+                            "de": "Zeit (mit Freunden) verbringen"
+                        },
+                        {
+                            "en": "(do) homework (n)",
+                            "de": "Hausaufgaben (machen)"
+                        },
+                        {
+                            "en": "(do the) housework (n)",
+                            "de": "Hausarbeit (erledigen)"
+                        },
+                        {
+                            "en": "(make a) journey (n)",
+                            "de": "(eine) Reise (machen)"
+                        },
+                        {
+                            "en": "make a choice (v)",
+                            "de": "eine Wahl treffen"
+                        },
+                        {
+                            "en": "make an excuse (v)",
+                            "de": "sich entschuldigen"
+                        },
+                        {
+                            "en": "make a meal (v)",
+                            "de": "eine Mahlzeit zubereiten"
+                        },
+                        {
+                            "en": "make a mess (v)",
+                            "de": "etwas vermasseln"
+                        },
+                        {
+                            "en": "make a mistake (v)",
+                            "de": "einen Fehler machen"
+                        },
+                        {
+                            "en": "(make a) phone call (n)",
+                            "de": "(einen) Telefonanruf (machen)"
+                        },
+                        {
+                            "en": "(do a) sport (n)",
+                            "de": "Sport (treiben)"
+                        }
+                    ]
+                },
+                {
+                    "lesson": "Lesson 1D",
+                    "items": [
+                        {
+                            "en": "get away (v)",
+                            "de": "verreisen"
+                        },
+                        {
+                            "en": "get off (sth) (v)",
+                            "de": "aussteigen, absteigen"
+                        },
+                        {
+                            "en": "get on (sth) (v)",
+                            "de": "einsteigen, aufsteigen"
+                        },
+                        {
+                            "en": "get on (with sb) (v)",
+                            "de": "sich gut (mit jemandem) verstehen"
+                        },
+                        {
+                            "en": "get through (v)",
+                            "de": "durchkommen"
+                        },
+                        {
+                            "en": "get to (v)",
+                            "de": "hinkommen"
+                        },
+                        {
+                            "en": "learn (a language) (v)",
+                            "de": "(eine Sprache) lernen"
+                        }
+                    ]
+                },
+                {
+                    "lesson": "Review 1",
+                    "items": [
+                        {
+                            "en": "make friends (with sb) (v)",
+                            "de": "sich (mit jemandem) anfreunden"
+                        }
+                    ]
+                },
+                {
+                    "lesson": "Vocabulary extra 1",
+                    "items": [
+                        {
+                            "en": "bake (cakes) (v)",
+                            "de": "(Kuchen) backen"
+                        },
+                        {
+                            "en": "(make) breakfast (n)",
+                            "de": "Frühstück (zubereiten)"
+                        },
+                        {
+                            "en": "brush your teeth (v)",
+                            "de": "sich die Zähne putzen"
+                        },
+                        {
+                            "en": "check (your phone) (v)",
+                            "de": "auf dem Telefon nachsehen"
+                        },
+                        {
+                            "en": "check out (new bands) (v)",
+                            "de": "sich neue Bands ansehen"
+                        },
+                        {
+                            "en": "comb your hair (v)",
+                            "de": "sich die Haare kämmen"
+                        },
+                        {
+                            "en": "get ready (for sth) (v)",
+                            "de": "sich (auf etwas) vorbereiten"
+                        },
+                        {
+                            "en": "have a drink (v)",
+                            "de": "etwas trinken"
+                        },
+                        {
+                            "en": "(make) jewellery (n)",
+                            "de": "Schmuck (anfertigen)"
+                        },
+                        {
+                            "en": "(read a) novel (n)",
+                            "de": "(einen) Roman (lesen)"
+                        },
+                        {
+                            "en": "organize (a party) (v)",
+                            "de": "(eine Party) organisieren"
+                        },
+                        {
+                            "en": "(have a) sandwich (n)",
+                            "de": "(ein) Sandwich (essen)"
+                        },
+                        {
+                            "en": "(use) social networking sites (n)",
+                            "de": "soziale Netzwerke (nutzen)"
+                        },
+                        {
+                            "en": "support a team (v)",
+                            "de": "ein Team unterstützen"
+                        },
+                        {
+                            "en": "take the bus (v)",
+                            "de": "mit dem Bus fahren"
+                        },
+                        {
+                            "en": "(play) video games (n)",
+                            "de": "Videospiele (spielen)"
+                        },
+                        {
+                            "en": "(do) water sports (n)",
+                            "de": "Wassersport (treiben)"
+                        }
+                    ]
+                },
+                {
+                    "lesson": "Global skills",
+                    "items": [
+                        {
+                            "en": "make an effort (v)",
+                            "de": "sich Mühe geben"
+                        },
+                        {
+                            "en": "raise money (v)",
+                            "de": "Geld sammeln"
+                        },
+                        {
+                            "en": "speak out (v)",
+                            "de": "offen sprechen"
+                        },
+                        {
+                            "en": "take part in (v)",
+                            "de": "teilnehmen"
+                        },
+                        {
+                            "en": "take responsibility (v)",
+                            "de": "Verantwortung übernehmen"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "unit": "Unit 2: Going places",
+            "lessons": [
+                {
+                    "lesson": "Lesson 2A",
+                    "items": [
+                        {
+                            "en": "amusement park (n)",
+                            "de": "Vergnügungspark"
+                        },
+                        {
+                            "en": "art gallery (n)",
+                            "de": "Bildergalerie"
+                        },
+                        {
+                            "en": "away (from sb/ sth) (prep)",
+                            "de": "fort (von jemandem/ etwas)"
+                        },
+                        {
+                            "en": "boring (adj)",
+                            "de": "langweilig"
+                        },
+                        {
+                            "en": "bus station (n)",
+                            "de": "Busbahnhof"
+                        },
+                        {
+                            "en": "cheap (adj)",
+                            "de": "billig"
+                        },
+                        {
+                            "en": "cinema (n)",
+                            "de": "Kino"
+                        },
+                        {
+                            "en": "clean (adj)",
+                            "de": "sauber"
+                        },
+                        {
+                            "en": "concert hall (n)",
+                            "de": "Konzerthalle"
+                        },
+                        {
+                            "en": "crowded (adj)",
+                            "de": "überfüllt"
+                        },
+                        {
+                            "en": "dance hall (n)",
+                            "de": "Tanzsaal"
+                        },
+                        {
+                            "en": "dangerous (adj)",
+                            "de": "gefährlich"
+                        },
+                        {
+                            "en": "deserted (adj)",
+                            "de": "verlassen"
+                        },
+                        {
+                            "en": "dirty (adj)",
+                            "de": "schmutzig"
+                        },
+                        {
+                            "en": "expensive (adj)",
+                            "de": "teuer"
+                        },
+                        {
+                            "en": "factory (n)",
+                            "de": "Fabrik"
+                        },
+                        {
+                            "en": "famous (adj)",
+                            "de": "berühmt"
+                        },
+                        {
+                            "en": "football stadium (n)",
+                            "de": "Fußballstadion"
+                        },
+                        {
+                            "en": "forest (n)",
+                            "de": "Wald"
+                        },
+                        {
+                            "en": "hospital (n)",
+                            "de": "Krankenhaus"
+                        },
+                        {
+                            "en": "into (prep)",
+                            "de": "herein"
+                        },
+                        {
+                            "en": "learn (from sb/ sth) (v)",
+                            "de": "(von jemandem/ etwas) lernen"
+                        },
+                        {
+                            "en": "library (n)",
+                            "de": "Leihbibliothek"
+                        },
+                        {
+                            "en": "lively (adj)",
+                            "de": "lebhaft"
+                        },
+                        {
+                            "en": "long (adj)",
+                            "de": "lang"
+                        },
+                        {
+                            "en": "market (n)",
+                            "de": "Markt"
+                        },
+                        {
+                            "en": "messy (adj)",
+                            "de": "unordentlich"
+                        },
+                        {
+                            "en": "modern (adj)",
+                            "de": "modern"
+                        },
+                        {
+                            "en": "narrow (adj)",
+                            "de": "eng"
+                        },
+                        {
+                            "en": "old (adj)",
+                            "de": "alt"
+                        },
+                        {
+                            "en": "over (prep)",
+                            "de": "über"
+                        },
+                        {
+                            "en": "popular (adj)",
+                            "de": "beliebt"
+                        },
+                        {
+                            "en": "pretty (adj)",
+                            "de": "hübsch"
+                        },
+                        {
+                            "en": "prison (n)",
+                            "de": "Gefängnis"
+                        },
+                        {
+                            "en": "quiet (adj)",
+                            "de": "ruhig"
+                        },
+                        {
+                            "en": "railway station (n)",
+                            "de": "Bahnhof"
+                        },
+                        {
+                            "en": "safe (adj)",
+                            "de": "sicher"
+                        },
+                        {
+                            "en": "school (n)",
+                            "de": "Schule"
+                        },
+                        {
+                            "en": "sea (n)",
+                            "de": "Meer"
+                        },
+                        {
+                            "en": "see (v)",
+                            "de": "sehen"
+                        },
+                        {
+                            "en": "skatepark (n)",
+                            "de": "Skatepark"
+                        },
+                        {
+                            "en": "sports centre (n)",
+                            "de": "Sportzentrum"
+                        },
+                        {
+                            "en": "taxi rank (n)",
+                            "de": "Taxistand"
+                        },
+                        {
+                            "en": "theatre (n)",
+                            "de": "Theater"
+                        },
+                        {
+                            "en": "tidy (adj)",
+                            "de": "ordentlich"
+                        },
+                        {
+                            "en": "university (n)",
+                            "de": "Universität"
+                        },
+                        {
+                            "en": "unpopular (adj)",
+                            "de": "unbeliebt"
+                        },
+                        {
+                            "en": "wide (adj)",
+                            "de": "breit"
+                        }
+                    ]
+                },
+                {
+                    "lesson": "Lesson 2B",
+                    "items": [
+                        {
+                            "en": "across (prep)",
+                            "de": "über"
+                        },
+                        {
+                            "en": "busy (adj)",
+                            "de": "geschäftig"
+                        },
+                        {
+                            "en": "eyes (n pl)",
+                            "de": "Augen"
+                        },
+                        {
+                            "en": "feel (v)",
+                            "de": "fühlen"
+                        },
+                        {
+                            "en": "friendly (adj)",
+                            "de": "freundlich"
+                        },
+                        {
+                            "en": "out (of sth) (prep)",
+                            "de": "(aus etwas) heraus"
+                        },
+                        {
+                            "en": "past (prep)",
+                            "de": "vorbei"
+                        },
+                        {
+                            "en": "think (about sb/ sth) (v)",
+                            "de": "(an jemanden/etwas) denken"
+                        },
+                        {
+                            "en": "up (prep)",
+                            "de": "hoch"
+                        },
+                        {
+                            "en": "wait (for sb/sth) (v)",
+                            "de": "(auf jemanden/etwas) warten"
+                        },
+                        {
+                            "en": "young (adj)",
+                            "de": "jung"
+                        }
+                    ]
+                },
+                {
+                    "lesson": "Lesson 2C",
+                    "items": [
+                        {
+                            "en": "along (prep)",
+                            "de": "entlang"
+                        },
+                        {
+                            "en": "ears (n pl)",
+                            "de": "Ohren"
+                        },
+                        {
+                            "en": "hear (v)",
+                            "de": "hören"
+                        },
+                        {
+                            "en": "hearing (n)",
+                            "de": "Gehör"
+                        },
+                        {
+                            "en": "nose (n)",
+                            "de": "Nase"
+                        },
+                        {
+                            "en": "sight (n)",
+                            "de": "Sehkraft"
+                        },
+                        {
+                            "en": "sighted (adj)",
+                            "de": "sehend"
+                        },
+                        {
+                            "en": "skin (n)",
+                            "de": "Haut"
+                        },
+                        {
+                            "en": "smell (n)",
+                            "de": "Geruch"
+                        },
+                        {
+                            "en": "smell (v)",
+                            "de": "riechen"
+                        },
+                        {
+                            "en": "taste (n)",
+                            "de": "Geschmack"
+                        },
+                        {
+                            "en": "taste (v)",
+                            "de": "schmecken"
+                        },
+                        {
+                            "en": "tongue (n)",
+                            "de": "Zunge"
+                        },
+                        {
+                            "en": "touch (n)",
+                            "de": "Berührung"
+                        },
+                        {
+                            "en": "towards (prep)",
+                            "de": "zum/zur"
+                        },
+                        {
+                            "en": "beautiful (adj)",
+                            "de": "schön"
+                        },
+                        {
+                            "en": "belong (to sb) (v)",
+                            "de": "(jemandem) gehören"
+                        },
+                        {
+                            "en": "borrow (sth from sb/sth) (v)",
+                            "de": "(etwas von jemandem/etwas) leihen"
+                        }
+                    ]
+                },
+                {
+                    "lesson": "Lesson 2D",
+                    "items": [
+                        {
+                            "en": "happen (to sb/ sth) (v)",
+                            "de": "(jemandem/etwas) passieren"
+                        },
+                        {
+                            "en": "hope (for sth) (v)",
+                            "de": "(auf etwas) hoffen"
+                        },
+                        {
+                            "en": "lake (n)",
+                            "de": "See"
+                        },
+                        {
+                            "en": "mountain (n)",
+                            "de": "Berg"
+                        },
+                        {
+                            "en": "through (prep)",
+                            "de": "durch"
+                        },
+                        {
+                            "en": "valley (n)",
+                            "de": "Tal"
+                        },
+                        {
+                            "en": "warn (sb about sb/sth) (v)",
+                            "de": "(vor jemandem/ etwas) warnen"
+                        }
+                    ]
+                },
+                {
+                    "lesson": "Lesson 2E",
+                    "items": [
+                        {
+                            "en": "awful (adj)",
+                            "de": "fürchterlich"
+                        },
+                        {
+                            "en": "bright (adj)",
+                            "de": "hell"
+                        },
+                        {
+                            "en": "fantastic (adj)",
+                            "de": "fantastisch"
+                        },
+                        {
+                            "en": "fascinating (adj)",
+                            "de": "faszinierend"
+                        },
+                        {
+                            "en": "historic (adj)",
+                            "de": "historisch"
+                        },
+                        {
+                            "en": "hot (adj)",
+                            "de": "heiß"
+                        },
+                        {
+                            "en": "nice (adj)",
+                            "de": "angenehm"
+                        },
+                        {
+                            "en": "peaceful (adj)",
+                            "de": "friedlich"
+                        },
+                        {
+                            "en": "polite (adj)",
+                            "de": "höflich"
+                        },
+                        {
+                            "en": "rainy (adj)",
+                            "de": "regnerisch"
+                        },
+                        {
+                            "en": "short (adj)",
+                            "de": "kurz"
+                        },
+                        {
+                            "en": "stormy (adj)",
+                            "de": "stürmisch"
+                        },
+                        {
+                            "en": "sunny (adj)",
+                            "de": "sonnig"
+                        },
+                        {
+                            "en": "tiring (adj)",
+                            "de": "ermüdend"
+                        },
+                        {
+                            "en": "windy (adj)",
+                            "de": "windig"
+                        }
+                    ]
+                },
+                {
+                    "lesson": "Vocabulary extra 2",
+                    "items": [
+                        {
+                            "en": "cave (n)",
+                            "de": "Höhle"
+                        },
+                        {
+                            "en": "cliff (n)",
+                            "de": "Klippe"
+                        },
+                        {
+                            "en": "desert (n)",
+                            "de": "Wüste"
+                        },
+                        {
+                            "en": "down (prep)",
+                            "de": "herunter"
+                        },
+                        {
+                            "en": "hill (n)",
+                            "de": "Hügel"
+                        },
+                        {
+                            "en": "under (prep)",
+                            "de": "unter"
+                        },
+                        {
+                            "en": "waterfall (n)",
+                            "de": "Wasserfall"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "unit": "Unit 3: Spoiled for choice",
+            "lessons": [
+                {
+                    "lesson": "Lesson 3A",
+                    "items": [
+                        {
+                            "en": "bottle (n)",
+                            "de": "Flasche"
+                        },
+                        {
+                            "en": "can (n)",
+                            "de": "Dose"
+                        },
+                        {
+                            "en": "carbon footprint (n)",
+                            "de": "CO2-Bilanz"
+                        },
+                        {
+                            "en": "eat (v)",
+                            "de": "essen"
+                        },
+                        {
+                            "en": "eco-friendly (adj)",
+                            "de": "umweltfreundlich"
+                        },
+                        {
+                            "en": "energy-efficient (adj)",
+                            "de": "energieeffizient"
+                        },
+                        {
+                            "en": "food miles (n pl)",
+                            "de": "Lebensmittelmeilen"
+                        },
+                        {
+                            "en": "fresh (adj)",
+                            "de": "frisch"
+                        },
+                        {
+                            "en": "global warming (n)",
+                            "de": "globale Erwärmung"
+                        },
+                        {
+                            "en": "greenhouse gases (n pl)",
+                            "de": "Treibhausgase"
+                        },
+                        {
+                            "en": "grow (v)",
+                            "de": "anbauen, wachsen"
+                        },
+                        {
+                            "en": "habit (n)",
+                            "de": "Gewohnheit"
+                        },
+                        {
+                            "en": "package (v)",
+                            "de": "verpacken"
+                        },
+                        {
+                            "en": "produce (v)",
+                            "de": "hervorbringen"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
