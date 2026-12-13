@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>English Vocabulary Trainer</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --bg: #f4f6fb;
+            --surface: #ffffff;
+            --text: #182032;
+            --muted: #5c6880;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --border: #e2e8f0;
+            --shadow: 0 12px 30px rgba(24, 32, 50, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 640px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .top-bar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .selectors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            flex: 1 1 360px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            flex: 1 1 160px;
+        }
+
+        label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+        }
+
+        select {
+            padding: 0.6rem 0.75rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        select:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .score-box {
+            text-align: right;
+            min-width: 120px;
+        }
+
+        .score-value {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1.1;
+        }
+
+        .score-sub {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* Card Flip Mechanics */
+        .scene {
+            perspective: 1100px;
+            min-height: 290px;
+        }
+
+        .card {
+            width: 100%;
+            min-height: 290px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        .card.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card.disabled {
+            cursor: default;
+        }
+
+        .face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+        }
+
+        .face-back {
+            transform: rotateY(180deg);
+        }
+
+        .meta-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            background: #eef2ff;
+            color: var(--accent);
+        }
+
+        .badge.mastered {
+            background: #dcfce7;
+            color: var(--success);
+        }
+
+        .word-main {
+            font-size: 1.85rem;
+            font-weight: 700;
+            line-height: 1.3;
+            max-width: 95%;
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            width: 100%;
+            max-width: 420px;
+            margin-top: 1rem;
+        }
+
+        button.choice {
+            flex: 1;
+            padding: 0.85rem 1.2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.1s ease, opacity 0.15s ease;
+        }
+
+        button.choice:active {
+            transform: scale(0.97);
+        }
+
+        button.choice:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-wrong {
+            background: var(--danger);
+        }
+
+        .btn-right {
+            background: var(--success);
+        }
+
+        .status {
+            font-size: 0.85rem;
+            color: var(--muted);
+            text-align: center;
+            min-height: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <div class="top-bar">
+            <div class="selectors">
+                <div class="field">
+                    <label for="unitSelect">Unit</label>
+                    <select id="unitSelect" disabled>
+                        <option value="">Loading units...</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="lessonSelect">Lesson</label>
+                    <select id="lessonSelect" disabled>
+                        <option value="">Select a unit first</option>
+                    </select>
+                </div>
+            </div>
+            <div class="score-box">
+                <div class="score-value" id="masteryScore">—%</div>
+                <div class="score-sub" id="masteryDetail">0 / 0 mastered</div>
+            </div>
+        </div>
+
+        <div class="scene">
+            <div class="card disabled" id="flashcard" role="button" tabindex="0" aria-label="Flashcard">
+                <div class="face face-front">
+                    <div class="meta-row">
+                        <span id="frontLessonLabel">German</span>
+                        <span class="badge" id="frontStreakBadge">Streak: 0/3</span>
+                    </div>
+                    <div class="word-main" id="frontWord">Choose a unit and lesson</div>
+                    <div class="hint" id="frontHint">Tap card to reveal English translation</div>
+                </div>
+
+                <div class="face face-back">
+                    <div class="meta-row">
+                        <span>English</span>
+                        <span class="badge" id="backStreakBadge">Streak: 0/3</span>
+                    </div>
+                    <div class="word-main" id="backWord">—</div>
+                    <div class="actions" onclick="event.stopPropagation()">
+                        <button class="choice btn-wrong" id="btnDidntKnow" type="button" disabled>Didn't know</button>
+                        <button class="choice btn-right" id="btnKnewIt" type="button" disabled>Knew it!</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="status" id="statusMsg"></div>
+    </div>
+
+    <script>
+        // Replace with your Supabase Project URL and Publishable/Anon Key
+        const SUPABASE_URL = "https://wbkpvtjkpsfzbzyiqggf.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_dml9ZbgcBwJsTIqj8NiBdQ_rX47QXza";
+
+        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        const unitSelect = document.getElementById("unitSelect");
+        const lessonSelect = document.getElementById("lessonSelect");
+        const masteryScoreEl = document.getElementById("masteryScore");
+        const masteryDetailEl = document.getElementById("masteryDetail");
+        const flashcardEl = document.getElementById("flashcard");
+        const frontLessonLabel = document.getElementById("frontLessonLabel");
+        const frontStreakBadge = document.getElementById("frontStreakBadge");
+        const backStreakBadge = document.getElementById("backStreakBadge");
+        const frontWordEl = document.getElementById("frontWord");
+        const backWordEl = document.getElementById("backWord");
+        const btnKnewIt = document.getElementById("btnKnewIt");
+        const btnDidntKnow = document.getElementById("btnDidntKnow");
+        const statusMsg = document.getElementById("statusMsg");
+
+        let cards = [];
+        let currentCard = null;
+        let isFlipped = false;
+        let isSubmitting = false;
+
+        function setStatus(msg) {
+            statusMsg.textContent = msg || "";
+        }
+
+        function updateMasteryScore() {
+            const total = cards.length;
+            if (total === 0) {
+                masteryScoreEl.textContent = "—%";
+                masteryDetailEl.textContent = "0 / 0 mastered";
+                return;
+            }
+            const masteredCount = cards.filter((c) => c.is_mastered).length;
+            const pct = Math.round((masteredCount / total) * 100);
+            masteryScoreEl.textContent = `${pct}%`;
+            masteryDetailEl.textContent = `${masteredCount} / ${total} mastered`;
+        }
+
+        // 80% unmastered, 20% mastered (with automatic fallback if one group is empty)
+        function pickWeightedCard() {
+            if (cards.length === 0) return null;
+
+            const unmastered = cards.filter((c) => !c.is_mastered);
+            const mastered = cards.filter((c) => c.is_mastered);
+
+            let pool;
+            if (unmastered.length > 0 && mastered.length > 0) {
+                pool = Math.random() < 0.8 ? unmastered : mastered;
+            } else {
+                pool = unmastered.length > 0 ? unmastered : mastered;
+            }
+
+            // Avoid picking the exact same card twice in a row when alternatives exist
+            const candidates =
+                pool.length > 1 && currentCard
+                    ? pool.filter((c) => c.word_id !== currentCard.word_id)
+                    : pool;
+
+            const idx = Math.floor(Math.random() * candidates.length);
+            return candidates[idx];
+        }
+
+        function renderStreakBadge(el, card) {
+            const shownStreak = Math.min(card.streak, 3);
+            el.textContent = card.is_mastered ? `Mastered (${card.streak}🔥)` : `Streak: ${shownStreak}/3`;
+            el.className = card.is_mastered ? "badge mastered" : "badge";
+        }
+
+        function showNextCard() {
+            isFlipped = false;
+            flashcardEl.classList.remove("is-flipped");
+
+            currentCard = pickWeightedCard();
+            if (!currentCard) {
+                flashcardEl.classList.add("disabled");
+                frontWordEl.textContent = "No words found in this lesson";
+                backWordEl.textContent = "—";
+                btnKnewIt.disabled = true;
+                btnDidntKnow.disabled = true;
+                return;
+            }
+
+            flashcardEl.classList.remove("disabled");
+            frontLessonLabel.textContent = `${currentCard.unit_title} · ${currentCard.lesson_title}`;
+            frontWordEl.textContent = currentCard.de;
+            backWordEl.textContent = currentCard.en;
+            renderStreakBadge(frontStreakBadge, currentCard);
+            renderStreakBadge(backStreakBadge, currentCard);
+
+            btnKnewIt.disabled = false;
+            btnDidntKnow.disabled = false;
+        }
+
+        function flipCard() {
+            if (!currentCard || flashcardEl.classList.contains("disabled")) return;
+            isFlipped = !isFlipped;
+            flashcardEl.classList.toggle("is-flipped", isFlipped);
+        }
+
+        flashcardEl.addEventListener("click", flipCard);
+        flashcardEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                flipCard();
+            }
+        });
+
+        async function loadUnits() {
+            setStatus("Loading units...");
+            const { data, error } = await db
+                .from("english_voci_units")
+                .select("id, title")
+                .order("sort_order", { ascending: true });
+
+            if (error) {
+                setStatus(`Error loading units: ${error.message}`);
+                return;
+            }
+
+            unitSelect.innerHTML = `<option value="">-- Select a unit --</option>`;
+            for (const u of data) {
+                const opt = document.createElement("option");
+                opt.value = u.id;
+                opt.textContent = u.title;
+                unitSelect.appendChild(opt);
+            }
+            unitSelect.disabled = false;
+            setStatus("");
+        }
+
+        async function loadLessons(unitId) {
+            lessonSelect.innerHTML = `<option value="">Loading lessons...</option>`;
+            lessonSelect.disabled = true;
+            cards = [];
+            currentCard = null;
+            updateMasteryScore();
+
+            if (!unitId) {
+                lessonSelect.innerHTML = `<option value="">Select a unit first</option>`;
+                return;
+            }
+
+            const { data, error } = await db
+                .from("english_voci_lessons")
+                .select("id, title")
+                .eq("unit_id", unitId)
+                .order("sort_order", { ascending: true });
+
+            if (error) {
+                setStatus(`Error loading lessons: ${error.message}`);
+                return;
+            }
+
+            lessonSelect.innerHTML = `<option value="">-- Select a lesson --</option>`;
+            for (const l of data) {
+                const opt = document.createElement("option");
+                opt.value = l.id;
+                opt.textContent = l.title;
+                lessonSelect.appendChild(opt);
+            }
+            lessonSelect.disabled = false;
+        }
+
+        async function loadCards(lessonId) {
+            cards = [];
+            currentCard = null;
+            updateMasteryScore();
+
+            if (!lessonId) {
+                flashcardEl.classList.add("disabled");
+                frontWordEl.textContent = "Choose a unit and lesson";
+                return;
+            }
+
+            setStatus("Loading vocabulary...");
+            const { data, error } = await db
+                .from("english_voci_v_study_cards")
+                .select("*")
+                .eq("lesson_id", lessonId);
+
+            if (error) {
+                setStatus(`Error loading words: ${error.message}`);
+                return;
+            }
+
+            cards = data || [];
+            updateMasteryScore();
+            showNextCard();
+            setStatus(`${cards.length} words in lesson`);
+        }
+
+        async function handleAnswer(knewIt) {
+            if (!currentCard || isSubmitting) return;
+            isSubmitting = true;
+            btnKnewIt.disabled = true;
+            btnDidntKnow.disabled = true;
+
+            const newStreak = knewIt ? currentCard.streak + 1 : 0;
+            const newMastered = newStreak >= 3;
+
+            // Optimistic local state update
+            currentCard.streak = newStreak;
+            currentCard.is_mastered = newMastered;
+            updateMasteryScore();
+
+            if (knewIt && typeof confetti === "function") {
+                confetti({
+                    particleCount: 65,
+                    spread: 70,
+                    origin: { y: 0.65 }
+                });
+            }
+
+            // Upsert progress directly into english_voci_word_progress
+            const { error } = await db
+                .from("english_voci_word_progress")
+                .upsert(
+                    {
+                        word_id: currentCard.word_id,
+                        streak: newStreak,
+                        last_reviewed_at: new Date().toISOString()
+                    },
+                    { onConflict: "word_id" }
+                );
+
+            if (error) {
+                setStatus(`Could not save progress: ${error.message}`);
+            }
+
+            isSubmitting = false;
+            showNextCard();
+        }
+
+        btnKnewIt.addEventListener("click", () => handleAnswer(true));
+        btnDidntKnow.addEventListener("click", () => handleAnswer(false));
+
+        unitSelect.addEventListener("change", (e) => loadLessons(e.target.value));
+        lessonSelect.addEventListener("change", (e) => loadCards(e.target.value));
+
+        loadUnits();
+    </script>
+</body>
+
+</html>
